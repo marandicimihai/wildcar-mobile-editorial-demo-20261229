@@ -1,11 +1,13 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const path=require('node:path');
+const base=process.env.WILDCAR_TEST_URL || 'http://127.0.0.1:3000/';
 (async()=>{
  const b=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
  const p=await b.newPage({ignoreHTTPSErrors:true}); const errors=[];
  p.on('pageerror',e=>errors.push(e.message));
  for(const [width,height,label] of [[1440,1040,'desktop'],[390,844,'mobile'],[320,700,'small-mobile'],[768,1024,'tablet']]){
- await p.setViewportSize({width,height});await p.goto('http://127.0.0.1:3000/');await p.evaluate(()=>document.fonts.ready);
+ await p.setViewportSize({width,height});await p.goto(base);await p.evaluate(()=>document.fonts.ready);
  assert.equal(await p.locator('h1').count(),1);assert.equal(await p.locator('img').evaluate(i=>i.complete&&i.naturalWidth>0),true);
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`${label}: no horizontal overflow`);
  await p.locator('.button-primary[data-demo]').click();assert.equal(await p.locator('dialog').evaluate(d=>d.open),true);
@@ -19,7 +21,7 @@ const assert=require('node:assert/strict');
  await p.locator('.stock-label').click();assert.match(p.url(),/credits.html#fotografie/);await p.locator('.credits>a').click();
  await p.locator('.text-link').click();assert.equal(await p.evaluate(()=>location.hash),'#servicii');
  await p.locator('.wordmark').click();await p.evaluate(()=>scrollTo(0,0));
- if(label==='desktop'||label==='mobile')await p.screenshot({path:`/workspace/wildcar-mobile-concept-20261229/${label}.png`,fullPage:true});
+ if(label==='desktop'||label==='mobile')await p.screenshot({path:path.join(__dirname,'..',`${label}.png`),fullPage:true});
  await p.locator('.footer a').click();assert.match(await p.title(),/Surse/);assert.equal(await p.locator('h1').textContent(),'Surse și fotografie');
  await p.locator('.credits>a').click(); assert.match(await p.title(),/WILD/);
  console.log(label,'passed');
