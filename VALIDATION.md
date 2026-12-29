@@ -1,14 +1,21 @@
 # Validation
 
-Tested actual `http://127.0.0.1:3000/` entry point using Playwright and system Chromium. Server bound to 0.0.0.0; direct non-loopback `http://172.26.91.222:3000/` returned expected HTML with curl bypassing the environment HTTP proxy.
+The original site was deployed successfully on GitHub Pages at https://marandicimihai.github.io/wildcar-mobile-editorial-demo-20261229/ .
 
-- 1440×1040, 390×844, 320×700 and 768×1024: all passed, no horizontal overflow, hero image loaded, one h1, no JavaScript errors.
-- Both demo CTAs open native dialog; Escape, close control, return button and outside click close it. Keyboard focus stays in modal and returns to launching control.
-- Service link scrolls to service strip. Wordmark returns to top.
-- Credits and photo attribution links open the local sources page; its return link returns to root.
-- Instagram href is the verified supplied public profile. Public page was loaded separately during research; link uses noopener/noreferrer and announces new tab to assistive technology.
-- Desktop and mobile full-page screenshots visually reviewed; unavailable font arrow glyph replaced with inline SVG.
-- Responsive images, font files, JavaScript and CSS are local; no tracking code, forms or external runtime requests.
-- Reduced motion disables smooth scrolling and transitions. Semantic landmarks, skip link, descriptive image alt, visible focus outlines, dialog label/description. No external accessibility audit package installed; no screen-reader test performed.
+## Scoped polish pass
 
-GitHub repository creation access was resolved by the user creating the new empty repository. Initial public Pages deployment and verification are in progress. Vercel was not changed.
+Playwright/system Chromium checks through the actual root HTML entry point at 1440×1040, 390×844, 320×700 and 768×1024:
+
+- HTTP 200 entry; one h1; no horizontal overflow; hero image fully loaded.
+- Primary action scrolls to the service strip. Wordmark returns to top.
+- Instagram links use the verified profile, noopener/noreferrer and accessible new-tab text. They were checked as destinations; no message or booking was sent.
+- Photo attribution and footer source link reach credits; return link works.
+- Keyboard skip link works; visible focus styles remain. Noindex/nofollow is retained.
+- No form, dialog, payment, enquiry collection or simulated booking controls.
+- No JavaScript errors or HTTP error responses for page resources. The page now needs no JavaScript.
+- axe-core 4.10.3 WCAG 2 A/AA, WCAG 2.1 AA and best-practice checks: zero violations at each viewport. This is an automated check, not a manual screen-reader certification.
+- Desktop/mobile before and after screenshots are captured and visually compared. Same palette, type families, image, crop, split composition and responsive stacking.
+
+The screenshot/test helper in `research/check.cjs` requires Playwright and system Chromium. Supply `WILDCAR_AXE_PATH` pointing to axe-core's axe.min.js and optionally `WILDCAR_EVIDENCE_DIR` and `WILDCAR_TEST_URL`. The final live verification result and screenshots are delivered with the task report.
+
+Vercel and other repositories were not changed.

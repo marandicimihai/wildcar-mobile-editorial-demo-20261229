@@ -1,6 +1,6 @@
 # WILD CAR DETAILING — independent design concept
 
-Responsive Romanian hero and compact service strip for a mobile detailing business. This is an unofficial portfolio/pitch concept, not an authorized business website. No enquiries, bookings, analytics, tracking, third-party embeds, or personal information are collected. The booking controls open a clearly labeled demonstration dialog.
+Responsive Romanian hero and compact service strip for a mobile detailing business. This is an unofficial portfolio/pitch concept, not an authorized business website. No enquiries, bookings, analytics, tracking, third-party embeds, or personal information are collected. The primary action scrolls to the verified service categories. Instagram links open the verified public profile; no booking simulation is present.
 
 ## Run
 
@@ -18,7 +18,7 @@ Open the root URL. All assets use relative paths, so this also works under a Git
 - Character: practical, warm, editorial.
 - World: upholstery, handwork, warm fabric and charcoal tools.
 - Moment: one large real photograph of a car seat being extraction-cleaned.
-- Signature: a quiet route line ending in a destination point.
+- Detail: restrained rules and direct photo attribution; no additional decorative motif.
 
 Warm ivory and charcoal are proposed presentation colors, not a claim about the business's existing brand. A plain typographic wordmark avoids inventing a logo. The asymmetric desktop split becomes a readable vertical composition on mobile; a compact service strip completes the page without adding unverified sections.
 
@@ -46,7 +46,7 @@ Instrument Sans and Newsreader are self-hosted under SIL Open Font License 1.1. 
 
 ## Validation
 
-Playwright with system Chromium tested the actual root HTML entry point at widths 320, 390, 768 and 1440. Checks: no horizontal overflow; loaded image; one h1; primary and header CTA opening the dialog; Escape, close, return and backdrop dismissal; service anchors; top link; photo-credits link; credits return link; keyboard focus containment/return; no JavaScript errors. Screenshots: `desktop.png` and `mobile.png`. Additional accessibility/network checks are documented in `VALIDATION.md`.
+Playwright with system Chromium tested the actual root HTML entry point at widths 320, 390, 768 and 1440. Current checks cover overflow, image loading, service anchors, external link safety, credits/return links, keyboard skip link, noindex, absence of forms or simulated transactions, browser errors and broken resources. axe-core 4.10.3 found no WCAG A/AA or best-practice violations at those sizes. Original `desktop.png` / `mobile.png` are retained as the initial design record; current before/after captures are delivered separately. See `POLISH.md` and `VALIDATION.md`.
 
 ## Deployment status
 
