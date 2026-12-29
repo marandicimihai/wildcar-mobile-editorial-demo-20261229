@@ -11,4 +11,4 @@ Tested actual `http://127.0.0.1:3000/` entry point using Playwright and system C
 - Responsive images, font files, JavaScript and CSS are local; no tracking code, forms or external runtime requests.
 - Reduced motion disables smooth scrolling and transitions. Semantic landmarks, skip link, descriptive image alt, visible focus outlines, dialog label/description. No external accessibility audit package installed; no screen-reader test performed.
 
-Public deployment not verified: new repository creation was denied by GitHub's integration permissions. Vercel Hobby was not used because commercial use is excluded. The Cloud preview URL returns authentication (401) to an unauthenticated request; it is owner-only, not a client-shareable deployment. Restart-on-wake helper failed because its state directory under /home/agent/.local is read-only. Current foreground HTTP server works, but may require manual restart after Cloud wake.
+GitHub repository creation access was resolved by the user creating the new empty repository. Initial public Pages deployment and verification are in progress. Vercel was not changed.
